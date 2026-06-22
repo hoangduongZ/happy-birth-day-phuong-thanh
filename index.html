@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <meta name="theme-color" content="#FFD6E8" />
+  <title>Happy Birthday — Một món quà nhỏ 💝</title>
+  <meta name="description" content="Một trang web nhỏ, viết riêng cho em." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFD6E8'/%3E%3Cpath d='M50 78L22 48a18 18 0 0 1 0-26 18 18 0 0 1 26 0L50 28l2-6a18 18 0 0 1 26 0 18 18 0 0 1 0 26L50 78z' fill='%23FF69B4'/%3E%3C/svg%3E" />
+
+  <!-- ============================================================
+       FONTS · TAILWIND · GSAP · CONFETTI
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sky1: "#87CEEB",     // xanh thiên thanh
+            sky2: "#A8DEFF",
+            sky3: "#D8EEFE",
+            pink1: "#FFB6C1",    // hồng pastel
+            pink2: "#FFD6E8",
+            pink3: "#FFEAF3",
+            hot:   "#FF69B4",    // hot pink — chỉ dùng cho moment quan trọng
+            cream: "#FFF8FB",
+            ink:   "#3B2F4A"
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', "serif"],
+            script:  ['"Dancing Script"', "cursive"],
+            body:    ['"Be Vietnam Pro"', "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 20px 60px -20px rgba(135, 206, 235, .35)",
+            pinkSoft: "0 20px 60px -20px rgba(255, 105, 180, .35)",
+            polaroid: "0 6px 24px -6px rgba(59, 47, 74, .25)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ============================================================
+       BASE
+       ============================================================ */
+    :root {
+      --sky1: #87CEEB;
+      --sky2: #A8DEFF;
+      --sky3: #D8EEFE;
+      --pink1: #FFB6C1;
+      --pink2: #FFD6E8;
+      --pink3: #FFEAF3;
+      --hot:  #FF69B4;
+      --cream: #FFF8FB;
+      --ink:  #3B2F4A;
+    }
+    * { -webkit-tap-highlight-color: transparent; }
+    html, body { overflow-x: hidden; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 700px at 10% 0%, var(--pink3) 0%, transparent 60%),
+        radial-gradient(1000px 600px at 90% 20%, var(--sky3) 0%, transparent 55%),
+        radial-gradient(1400px 800px at 50% 100%, var(--pink2) 0%, transparent 60%),
+        linear-gradient(180deg, #FFFCFE 0%, #F4FAFF 50%, #FFF6FB 100%);
+      background-attachment: fixed;
+    }
+    body.no-scroll { overflow: hidden; }
+
+    /* ============================================================
+       LOADING SCREEN
+       ============================================================ */
+    #loader {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #FFEAF3 0%, #D8EEFE 100%);
+      transition: opacity .9s ease, visibility .9s;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; }
+    .loader-heart {
+      width: 90px; height: 90px;
+      position: relative;
+      animation: heartBeat 1.2s ease-in-out infinite;
+      filter: drop-shadow(0 10px 20px rgba(255,105,180,.4));
+    }
+    .loader-heart::before, .loader-heart::after {
+      content: ""; position: absolute; top: 0; width: 52px; height: 80px;
+      background: linear-gradient(180deg, #FF8FB6, #FF69B4);
+      border-radius: 52px 52px 0 0;
+    }
+    .loader-heart::before { left: 45px; transform: rotate(-45deg); transform-origin: 0 100%; }
+    .loader-heart::after  { left: 0;   transform: rotate( 45deg); transform-origin: 100% 100%; }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25%      { transform: scale(1.18); }
+      50%      { transform: scale(.95); }
+      75%      { transform: scale(1.08); }
+    }
+    .loader-caption {
+      position: absolute; bottom: 22%; left: 0; right: 0; text-align: center;
+      font-family: "Dancing Script", cursive;
+      font-size: 28px; color: #B0577F; letter-spacing: .5px;
+    }
+    .loader-dots span {
+      display: inline-block; width: 8px; height: 8px; margin: 0 3px;
+      background: #FF8FB6; border-radius: 50%;
+      animation: dot 1.4s ease-in-out infinite;
+    }
+    .loader-dots span:nth-child(2) { animation-delay: .2s }
+    .loader-dots span:nth-child(3) { animation-delay: .4s }
+    @keyframes dot {
+      0%, 60%, 100% { transform: translateY(0); opacity: .3; }
+      30%          { transform: translateY(-10px); opacity: 1; }
+    }
+
+    /* ============================================================
+       AMBIENT BACKGROUND — STAR CANVAS + FLOATING HEARTS
+       ============================================================ */
+    #starfield {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: .85;
+    }
+    .heart-float {
+      position: fixed; bottom: -40px; z-index: 1; pointer-events: none;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 4px 10px rgba(255,105,180,.35));
+      will-change: transform, opacity;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10%  { opacity: .9; }
+      90%  { opacity: .9; }
+      100% { transform: translateY(-110vh) translateX(var(--drift, 0px)) rotate(360deg); opacity: 0; }
+    }
+
+    /* ============================================================
+       CURSOR SPARKLE TRAIL
+       ============================================================ */
+    .spark {
+      position: fixed; pointer-events: none; z-index: 5;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--hot) 60%, transparent 70%);
+      animation: sparkFade .8s ease-out forwards;
+      mix-blend-mode: screen;
+    }
+    @keyframes sparkFade {
+      0%   { transform: scale(1); opacity: 1; }
+      100% { transform: scale(.2); opacity: 0; }
+    }
+
+
+    /* ============================================================
+       MAGIC CURSOR — PREMIUM GLOW + TRAIL + MAGNETIC HOVER
+       ============================================================ */
+    @media (hover:hover) and (pointer:fine) {
+      body.cursor-magic-ready,
+      body.cursor-magic-ready a,
+      body.cursor-magic-ready button,
+      body.cursor-magic-ready .polaroid,
+      body.cursor-magic-ready .promise-card,
+      body.cursor-magic-ready .tl-card,
+      body.cursor-magic-ready .candle,
+      body.cursor-magic-ready [role="button"] {
+        cursor: none !important;
+      }
+    }
+
+    #magicCursor {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+    }
+
+    .cursor-core,
+    .cursor-ring,
+    .cursor-halo {
+      position: fixed;
+      left: 0;
+      top: 0;
+      border-radius: 999px;
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform, width, height, opacity, filter;
+      pointer-events: none;
+    }
+
+    .cursor-core {
+      width: 10px;
+      height: 10px;
+      background:
+        radial-gradient(circle at 35% 35%, #fff 0 16%, #FFEAF3 18% 32%, #FF69B4 38% 100%);
+      box-shadow:
+        0 0 18px rgba(255, 105, 180, .95),
+        0 0 34px rgba(135, 206, 235, .55);
+      z-index: 153;
+    }
+
+    .cursor-ring {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(255, 105, 180, .62);
+      background:
+        radial-gradient(circle, rgba(255,255,255,.18) 0%, rgba(255,182,193,.08) 42%, transparent 68%);
+      box-shadow:
+        inset 0 0 18px rgba(255,255,255,.35),
+        0 0 28px rgba(255,105,180,.32);
+      z-index: 152;
+      transition:
+        width .26s cubic-bezier(.2,.7,.2,1),
+        height .26s cubic-bezier(.2,.7,.2,1),
+        border-color .26s,
+        background .26s,
+        box-shadow .26s;
+    }
+
+    .cursor-halo {
+      width: 86px;
+      height: 86px;
+      background:
+        radial-gradient(circle, rgba(255,105,180,.18) 0%, rgba(135,206,235,.12) 38%, transparent 68%);
+      filter: blur(4px);
+      opacity: .85;
+      z-index: 151;
+      transition: opacity .25s ease, width .25s ease, height .25s ease;
+    }
+
+    #magicCursor.is-hover .cursor-ring {
+      width: 78px;
+      height: 78px;
+      border-color: rgba(135, 206, 235, .9);
+      background:
+        radial-gradient(circle, rgba(255,255,255,.30) 0%, rgba(168,222,255,.18) 42%, rgba(255,105,180,.12) 70%, transparent 74%);
+      box-shadow:
+        inset 0 0 26px rgba(255,255,255,.55),
+        0 0 48px rgba(135,206,235,.55),
+        0 0 74px rgba(255,105,180,.34);
+    }
+
+    #magicCursor.is-hover .cursor-core {
+      animation: cursorHeartBeat .8s ease-in-out infinite;
+    }
+
+    #magicCursor.is-down .cursor-ring {
+      width: 54px;
+      height: 54px;
+      border-color: rgba(255, 255, 255, .95);
+      box-shadow:
+        inset 0 0 28px rgba(255,255,255,.65),
+        0 0 60px rgba(255,105,180,.62);
+    }
+
+    @keyframes cursorHeartBeat {
+      0%, 100% { scale: 1; }
+      45% { scale: 1.45; }
+    }
+
+    .magic-trail {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 149;
+      pointer-events: none;
+      width: var(--size, 12px);
+      height: var(--size, 12px);
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform, opacity;
+      animation: magicTrailFly var(--life, 900ms) cubic-bezier(.15,.7,.2,1) forwards;
+      mix-blend-mode: screen;
+    }
+
+    .magic-trail::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle, #fff 0 16%, var(--trail-color, #FF69B4) 22% 46%, transparent 72%);
+      border-radius: 999px;
+      box-shadow:
+        0 0 16px var(--trail-color, #FF69B4),
+        0 0 28px rgba(255,255,255,.65);
+    }
+
+    .magic-trail::after {
+      content: "✦";
+      position: absolute;
+      inset: -7px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: calc(var(--size, 12px) * 1.15);
+      text-shadow:
+        0 0 10px var(--trail-color, #FF69B4),
+        0 0 18px rgba(255,255,255,.75);
+      transform: rotate(var(--rot, 0deg));
+    }
+
+    @keyframes magicTrailFly {
+      0% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform:
+          translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -40px)), 0)
+          scale(.15)
+          rotate(var(--end-rot, 180deg));
+      }
+    }
+
+    .cursor-burst {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 151;
+      pointer-events: none;
+      transform: translate3d(-50%, -50%, 0);
+      color: var(--burst-color, #FF69B4);
+      font-size: var(--burst-size, 18px);
+      text-shadow:
+        0 0 12px rgba(255,255,255,.95),
+        0 0 22px currentColor;
+      animation: cursorBurstFly 1s cubic-bezier(.18,.8,.28,1) forwards;
+    }
+
+    @keyframes cursorBurstFly {
+      0% {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(.45) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform:
+          translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -80px)), 0)
+          scale(1.4)
+          rotate(var(--br, 120deg));
+      }
+    }
+
+    .sound-primer {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 95;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.72);
+      background: rgba(255,255,255,.76);
+      color: var(--ink);
+      box-shadow: 0 16px 36px -18px rgba(255,105,180,.55);
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .sound-primer.show {
+      display: inline-flex;
+      animation: soundPrimerIn .45s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    @keyframes soundPrimerIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(.96); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    @media (hover:none), (pointer:coarse), (prefers-reduced-motion: reduce) {
+      #magicCursor,
+      .magic-trail,
+      .cursor-burst {
+        display: none !important;
+      }
+    }
+
+    /* ============================================================
+       MUSIC TOGGLE
+       ============================================================ */
+    .music-btn {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink1), var(--sky1));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 30px -6px rgba(255,105,180,.45);
+      cursor: pointer; transition: transform .25s ease;
+      backdrop-filter: blur(6px);
+    }
+    .music-btn:hover { transform: scale(1.08) rotate(-6deg); }
+    .music-btn.playing .ring {
+      position: absolute; inset: -6px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.6);
+      animation: ring 2s linear infinite;
+    }
+    @keyframes ring {
+      0%   { transform: scale(.9); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* ============================================================
+       HERO — TYPOGRAPHIC SYMPHONY
+       ============================================================ */
+    .hero-bg-orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: .55; pointer-events: none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.1); }
+    }
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      line-height: .92;
+      background: linear-gradient(120deg, #4FA9D6 0%, #B07FB8 40%, #FF6FA3 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .hero-title .ch { display: inline-block; will-change: transform, opacity; }
+    .hero-script {
+      font-family: "Dancing Script", cursive;
+      color: var(--hot);
+    }
+    .hero-rule {
+      width: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink1), var(--sky1), transparent);
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--hot);
+      box-shadow: 0 0 0 0 rgba(255,105,180,.6);
+      animation: pulse 1.8s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255,105,180,.6); }
+      100% { box-shadow: 0 0 0 16px rgba(255,105,180,0); }
+    }
+
+    /* ============================================================
+       AGE REVEAL — GIANT NUMBER
+       ============================================================ */
+    .big-age {
+      font-family: "Playfair Display", serif;
+      font-weight: 900; font-style: italic;
+      font-size: clamp(180px, 38vw, 480px);
+      line-height: .85;
+      background: linear-gradient(180deg, #87CEEB 0%, #FF8FB6 100%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      letter-spacing: -.06em;
+    }
+
+    /* ============================================================
+       POLAROID GALLERY
+       ============================================================ */
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 56px;
+      box-shadow: 0 14px 40px -10px rgba(59,47,74,.25);
+      border-radius: 4px;
+      position: relative;
+      transform-origin: center;
+      transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s;
+    }
+    .polaroid:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 5;
+      box-shadow: 0 30px 60px -15px rgba(255,105,180,.35); }
+    .polaroid img {
+      width: 100%; height: 280px; object-fit: cover; border-radius: 2px;
+      display: block;
+    }
+    .polaroid .cap {
+      position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
+      font-family: "Dancing Script", cursive; font-size: 22px; color: #6B5076;
+    }
+    .polaroid .tape {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+      width: 80px; height: 22px;
+      background: rgba(135,206,235,.5);
+      border: 1px solid rgba(135,206,235,.3);
+    }
+
+    /* ============================================================
+       TIMELINE
+       ============================================================ */
+    .timeline-line {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, transparent 0%, var(--pink1) 10%, var(--sky1) 90%, transparent 100%);
+      transform: translateX(-50%);
+    }
+    .tl-node {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #fff; border: 3px solid var(--hot);
+      box-shadow: 0 0 0 6px rgba(255,105,180,.15);
+    }
+    .tl-card {
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 16px;
+      padding: 22px 26px;
+      box-shadow: 0 20px 40px -20px rgba(135,206,235,.3);
+    }
+
+    /* ============================================================
+       BIRTHDAY CAKE — PURE CSS, INTERACTIVE
+       ============================================================ */
+    .cake-wrap {
+      position: relative;
+      width: 320px; height: 380px;
+      margin: 0 auto;
+    }
+    .plate {
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 320px; height: 30px;
+      background: radial-gradient(ellipse at center, #E8EEF5 0%, #B5C0CC 100%);
+      border-radius: 50%;
+      box-shadow: 0 10px 30px -8px rgba(0,0,0,.2);
+    }
+    .layer {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      border-radius: 12px 12px 8px 8px;
+      box-shadow: inset 0 -10px 0 rgba(0,0,0,.06), 0 4px 12px -4px rgba(0,0,0,.15);
+    }
+    .layer-1 { bottom: 22px; width: 260px; height: 90px;
+      background: linear-gradient(180deg, #FFB6C1 0%, #FF8FB6 100%); }
+    .layer-2 { bottom: 110px; width: 200px; height: 75px;
+      background: linear-gradient(180deg, #A8DEFF 0%, #87CEEB 100%); }
+    .layer-3 { bottom: 183px; width: 140px; height: 60px;
+      background: linear-gradient(180deg, #FFEAF3 0%, #FFB6C1 100%); }
+    .drip {
+      position: absolute; top: -1px;
+      background: inherit;
+      border-radius: 0 0 50% 50%;
+    }
+    .layer-1 .drip:nth-child(1) { left: 12%; width: 24px; height: 22px; }
+    .layer-1 .drip:nth-child(2) { left: 38%; width: 32px; height: 28px; }
+    .layer-1 .drip:nth-child(3) { left: 70%; width: 22px; height: 18px; }
+    .layer-2 .drip:nth-child(1) { left: 18%; width: 28px; height: 24px; }
+    .layer-2 .drip:nth-child(2) { left: 62%; width: 26px; height: 22px; }
+
+    .candle {
+      position: absolute; bottom: 243px;
+      width: 10px; height: 40px;
+      background: linear-gradient(180deg, #fff 0%, #FFE0EC 100%);
+      border-radius: 2px;
+      transform: translateX(-50%);
+    }
+    .candle::before {
+      content: ""; position: absolute; left: 50%; top: -2px;
+      width: 1px; height: 6px; background: #444; transform: translateX(-50%);
+    }
+    .flame {
+      position: absolute; left: 50%; top: -22px; transform: translateX(-50%);
+      width: 14px; height: 20px;
+      background: radial-gradient(ellipse at 50% 70%, #FFE066 0%, #FF8C42 70%, transparent 100%);
+      border-radius: 50% 50% 20% 20%;
+      animation: flicker .25s ease-in-out infinite alternate;
+      box-shadow: 0 0 20px #FFB14A, 0 0 40px rgba(255,140,66,.4);
+    }
+    @keyframes flicker {
+      0%   { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.05) rotate(2deg); }
+    }
+    .candle.out .flame { opacity: 0; transform: translateX(-50%) scale(.3); transition: all .6s; }
+    .candle.out::after {
+      content: ""; position: absolute; left: 50%; top: -28px; transform: translateX(-50%);
+      width: 2px; height: 14px;
+      background: linear-gradient(180deg, rgba(180,180,180,.6), transparent);
+      filter: blur(1px); animation: smoke 1.4s ease-out forwards;
+    }
+    @keyframes smoke {
+      0%   { opacity: .8; transform: translateX(-50%) translateY(0) }
+      100% { opacity: 0;  transform: translateX(-50%) translateY(-30px) }
+    }
+
+    .sprinkle {
+      position: absolute; width: 6px; height: 2px; border-radius: 2px;
+      transform-origin: center;
+    }
+
+    /* ============================================================
+       LETTER
+       ============================================================ */
+    .letter {
+      background:
+        repeating-linear-gradient(180deg, transparent 0 30px, rgba(135,206,235,.18) 30px 31px),
+        linear-gradient(180deg, #FFFCFE 0%, #FFF6FB 100%);
+      border: 1px solid rgba(255,182,193,.4);
+      border-radius: 4px;
+      padding: 48px 56px;
+      position: relative;
+      box-shadow: 0 30px 80px -30px rgba(135,206,235,.4);
+      font-family: "Dancing Script", cursive;
+      font-size: 26px;
+      line-height: 1.55;
+      color: #5B3F6B;
+    }
+    .letter::before {
+      content: ""; position: absolute; left: 56px; top: 0; bottom: 0;
+      width: 1px; background: rgba(255,105,180,.25);
+    }
+    .letter-cursor { display: inline-block; width: 2px; height: 1em;
+      background: var(--hot); vertical-align: -3px; margin-left: 2px;
+      animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ============================================================
+       PROMISES
+       ============================================================ */
+    .promise-card {
+      background: rgba(255,255,255,.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 20px 50px -20px rgba(135,206,235,.3);
+      transition: transform .4s cubic-bezier(.2,.7,.2,1);
+    }
+    .promise-card:hover { transform: translateY(-6px); }
+    .promise-num {
+      font-family: "Playfair Display", serif;
+      font-style: italic; font-weight: 900;
+      font-size: 56px;
+      background: linear-gradient(135deg, var(--sky1), var(--hot));
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       WISH BUTTON — THE MOMENT
+       ============================================================ */
+    .wish-btn {
+      position: relative;
+      padding: 22px 56px;
+      font-family: "Playfair Display", serif;
+      font-weight: 700; font-size: 22px; letter-spacing: .02em;
+      color: #fff;
+      background: linear-gradient(120deg, var(--sky1) 0%, var(--hot) 100%);
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 20px 50px -10px rgba(255,105,180,.55);
+      transition: transform .3s cubic-bezier(.2,.7,.2,1);
+      overflow: visible;
+    }
+    .wish-btn:hover { transform: translateY(-3px) scale(1.03); }
+    .wish-btn::before {
+      content: ""; position: absolute; inset: -4px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--sky1), var(--hot));
+      filter: blur(20px); opacity: .55; z-index: -1;
+      animation: wishGlow 3s ease-in-out infinite alternate;
+    }
+    @keyframes wishGlow {
+      0%   { opacity: .4; transform: scale(.98); }
+      100% { opacity: .75; transform: scale(1.05); }
+    }
+
+
+    /* ============================================================
+       LUCKY CARD — MINI GAME THAY CHO LỜI CHÚC LẶP
+       ============================================================ */
+    .lucky-card-face {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 28px 24px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,.9), transparent 34%),
+        linear-gradient(145deg, rgba(255,246,251,.96), rgba(216,238,254,.92));
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.55),
+        0 24px 60px -28px rgba(255,105,180,.45);
+    }
+
+    .lucky-card-face::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        conic-gradient(from 120deg, transparent, rgba(255,105,180,.20), transparent, rgba(135,206,235,.22), transparent);
+      animation: luckySpin 8s linear infinite;
+      opacity: .8;
+    }
+
+    .lucky-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .lucky-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      font-size: 38px;
+      box-shadow: 0 16px 34px -22px rgba(255,105,180,.7);
+      animation: luckyFloat 2.8s ease-in-out infinite;
+    }
+
+    .lucky-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .35em;
+      color: rgba(59,47,74,.48);
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-weight: 700;
+    }
+
+    .lucky-title {
+      margin-top: 8px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .lucky-text {
+      margin-top: 16px;
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.35;
+      color: rgba(59,47,74,.82);
+    }
+
+    .lucky-redraw {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, var(--sky1), var(--hot));
+      color: #fff;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 16px 34px -18px rgba(255,105,180,.7);
+      transition: transform .25s ease;
+    }
+
+    .lucky-redraw:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    @keyframes luckySpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes luckyFloat {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* ============================================================
+       LUCKY CARD MODAL — ENVELOPE OPENING
+       ============================================================ */
+    #wishModal {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(40, 30, 55, .55);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    #wishModal.open { display: flex; animation: modalIn .4s ease; }
+    @keyframes modalIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .envelope {
+      position: relative;
+      width: min(560px, 92vw);
+      perspective: 1200px;
+    }
+    .env-card {
+      position: relative;
+      background: linear-gradient(180deg, #FFF8FB 0%, #FFEAF3 100%);
+      border: 1px solid rgba(255,182,193,.5);
+      border-radius: 12px;
+      padding: 56px 44px 44px;
+      box-shadow: 0 40px 80px -20px rgba(255,105,180,.5);
+      transform-origin: top center;
+      transform: rotateX(-90deg);
+      animation: envOpen 1s .2s cubic-bezier(.2,.7,.2,1) forwards;
+    }
+    @keyframes envOpen {
+      to { transform: rotateX(0); }
+    }
+    .env-seal {
+      position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+      width: 50px; height: 50px;
+      background: radial-gradient(circle at 30% 30%, #FF8FB6, #C2185B);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-family: "Dancing Script", cursive; font-size: 22px;
+      box-shadow: 0 6px 20px -4px rgba(194,24,91,.6);
+    }
+    .env-close {
+      position: absolute; top: 12px; right: 16px;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(0,0,0,.05); color: #6B5076;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 18px;
+    }
+    .env-close:hover { background: rgba(0,0,0,.1); }
+
+    /* ============================================================
+       FIREWORKS CANVAS
+       ============================================================ */
+    #fireworks {
+      position: fixed; inset: 0; z-index: 85; pointer-events: none;
+    }
+    .envelope { position: relative; z-index: 90; }
+
+    /* ============================================================
+       UTIL — SECTION DIVIDER
+       ============================================================ */
+    .divider-ornament {
+      display: flex; align-items: center; gap: 16px;
+      color: var(--pink1); font-size: 24px;
+    }
+    .divider-ornament .line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink1), transparent);
+      max-width: 120px;
+    }
+
+    /* ============================================================
+       MOBILE
+       ============================================================ */
+    @media (max-width: 768px) {
+      .timeline-line { left: 24px; }
+      .letter { padding: 32px 28px; font-size: 22px; }
+      .letter::before { left: 32px; }
+      .polaroid img { height: 220px; }
+    }
+
+    /* Reduced motion respect */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* Selection */
+    ::selection { background: var(--hot); color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loader" role="status" aria-label="Đang tải">
+  <div class="loader-heart" aria-hidden="true"></div>
+  <div class="loader-caption">
+    Đang chuẩn bị món quà
+    <span class="loader-dots"><span></span><span></span><span></span></span>
+  </div>
+</div>
+
+<!-- ============================================================
+     AMBIENT BACKGROUND
+     ============================================================ -->
+<canvas id="starfield" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<!-- ============================================================
+     MUSIC TOGGLE  (placeholder URL — thay ở CONFIG.music)
+     ============================================================ -->
+<button id="musicBtn" class="music-btn" aria-label="Bật/tắt nhạc nền" title="Bật/tắt nhạc nền">
+  <svg id="musicIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+  </svg>
+  <span class="ring" hidden></span>
+</button>
+<audio id="bgm" loop preload="none"></audio>
+<button id="soundPrimer" class="sound-primer" type="button">🎵 Chạm để bật nhạc nền</button>
+
+<!-- ============================================================
+     SECTION 1 — HERO
+     ============================================================ -->
+<section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 py-24 z-10">
+  <div class="hero-bg-orb" style="top:8%; left:8%; width:360px; height:360px; background:#FFB6C1;"></div>
+  <div class="hero-bg-orb" style="bottom:10%; right:8%; width:420px; height:420px; background:#87CEEB; animation-delay:-6s;"></div>
+
+  <div class="text-center max-w-5xl">
+    <!-- eyebrow -->
+    <div class="flex items-center justify-center gap-3 mb-6 opacity-0" data-anim="eyebrow">
+      <span class="pulse-dot"></span>
+      <span class="text-xs uppercase tracking-[.4em] text-pink1 font-medium">23 · 06 · 2026</span>
+      <span class="pulse-dot"></span>
+    </div>
+
+    <!-- big title -->
+    <h1 class="hero-title text-[14vw] md:text-[10vw] lg:text-[8.5rem]" aria-label="Happy Birthday">
+      <span class="block" id="line1">Happy</span>
+      <span class="block" id="line2">Birthday</span>
+    </h1>
+
+    <!-- script name -->
+    <div class="mt-2 hero-script text-5xl md:text-7xl opacity-0" data-anim="name" id="heroName">
+      <!-- name injected by JS -->
+    </div>
+
+    <!-- rule -->
+    <div class="hero-rule mx-auto mt-10" data-anim="rule"></div>
+
+    <!-- subtitle -->
+    <p class="mt-8 font-display italic text-lg md:text-xl text-ink/70 max-w-2xl mx-auto opacity-0" data-anim="sub">
+      Một trang web nhỏ, viết riêng để chúc em có một sinh nhật thật vui và thật đáng nhớ tới Phương Thanh.
+    </p>
+
+    <!-- scroll hint -->
+    <div class="mt-16 opacity-0" data-anim="scroll">
+      <div class="text-xs uppercase tracking-[.4em] text-ink/40 mb-3">Cuộn xuống nhé</div>
+      <svg class="mx-auto animate-bounce" width="20" height="28" viewBox="0 0 20 28" fill="none">
+        <rect x="1" y="1" width="18" height="26" rx="9" stroke="#FF8FB6" stroke-width="1.5"/>
+        <circle cx="10" cy="8" r="2" fill="#FF8FB6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2 — AGE REVEAL
+     ============================================================ -->
+<section id="age" class="relative min-h-screen flex items-center justify-center px-6 py-24 z-10">
+  <div class="text-center">
+    <div class="divider-ornament max-w-md mx-auto mb-10" data-reveal>
+      <span class="line"></span>✦<span class="line"></span>
+    </div>
+
+    <p class="font-display italic text-xl md:text-2xl text-ink/70 mb-4" data-reveal>
+      Hôm nay em vừa tròn
+    </p>
+
+    <div class="big-age" id="ageNumber" data-reveal>20</div>
+
+    <p class="mt-4 font-script text-3xl md:text-4xl text-hot" data-reveal>một tuổi mới thật đẹp</p>
+
+    <!-- meta row -->
+    <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto" data-reveal>
+      <div>
+        <div class="text-3xl md:text-4xl font-display font-bold text-sky1" id="statDays">7305</div>
+        <div class="text-xs uppercase tracking-widest text-ink/50 mt-1">Ngày trên đời</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-display font-bold text-pink1">240</div>
+        <div class="text-xs uppercase tracking-widest text-ink/50 mt-1">Tháng cười</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-display font-bold text-sky1">20</div>
+        <div class="text-xs uppercase tracking-widest text-ink/50 mt-1">Năm rực rỡ</div>
+      </div>
+      <div>
+        <div class="text-3xl md:text-4xl font-display font-bold text-pink1">∞</div>
+        <div class="text-xs uppercase tracking-widest text-ink/50 mt-1">Yêu thương</div>
+      </div>
+    </div>
+
+    <!-- zodiac (tuổi chó) — easter egg -->
+    <div class="mt-16 inline-flex items-center gap-2 text-ink/40 text-sm" data-reveal>
+      <span>🐾</span>
+      <span class="italic">Một cô gái sinh năm Tuất — ấm áp, chân thành và rất đáng quý.</span>
+      <span>🐾</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — POLAROID GALLERY
+     ============================================================ -->
+<section id="gallery" class="relative px-6 py-24 z-10">
+  <div class="max-w-6xl mx-auto">
+    <header class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[.4em] text-pink1 mb-3" data-reveal>Khoảnh khắc</div>
+      <h2 class="font-display text-5xl md:text-6xl font-bold text-ink" data-reveal>
+        Những khoảnh khắc <em class="text-hot">rất xinh</em>
+      </h2>
+      <p class="mt-4 text-ink/60 max-w-xl mx-auto" data-reveal>
+        Mỗi tấm là một khoảnh khắc nhỏ — đủ để ngày sinh nhật này có thêm một chút đặc biệt.
+      </p>
+    </header>
+
+    <div id="polaroidGrid" class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-10">
+      <!-- polaroids injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — TIMELINE
+     ============================================================ -->
+<section id="timeline" class="relative px-6 py-24 z-10">
+  <div class="max-w-5xl mx-auto">
+    <header class="text-center mb-20">
+      <div class="text-xs uppercase tracking-[.4em] text-sky1 mb-3" data-reveal>Một vài dấu mốc nhỏ</div>
+      <h2 class="font-display text-5xl md:text-6xl font-bold text-ink" data-reveal>
+        Những điều <em class="text-sky1">đáng nhớ</em>
+      </h2>
+    </header>
+
+    <div class="relative" id="timelineWrap">
+      <div class="timeline-line"></div>
+      <div id="timelineList" class="space-y-16">
+        <!-- timeline items injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — BIRTHDAY CAKE (INTERACTIVE)
+     ============================================================ -->
+<section id="cake" class="relative px-6 py-24 z-10">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="text-xs uppercase tracking-[.4em] text-pink1 mb-3" data-reveal>Bánh sinh nhật</div>
+    <h2 class="font-display text-5xl md:text-6xl font-bold text-ink mb-4" data-reveal>
+      Chiếc bánh <em class="text-hot">tự làm</em>
+    </h2>
+    <p class="text-ink/60 mb-14 max-w-xl mx-auto" data-reveal>
+      Không cần quá to tát, chỉ mong chiếc bánh nhỏ này làm em mỉm cười một chút.
+      Bây giờ — em hãy <strong class="text-hot">thổi nến</strong> và ước một điều thật đẹp nhé.
+    </p>
+
+    <div class="cake-wrap" id="cakeWrap" data-reveal>
+      <!-- candles -->
+      <div class="candle" style="left: 50%"><span class="flame"></span></div>
+      <div class="candle" style="left: 35%"><span class="flame"></span></div>
+      <div class="candle" style="left: 65%"><span class="flame"></span></div>
+      <div class="candle" style="left: 42%; bottom: 243px;"><span class="flame"></span></div>
+      <div class="candle" style="left: 58%; bottom: 243px;"><span class="flame"></span></div>
+
+      <!-- layers -->
+      <div class="layer layer-3">
+        <div class="drip" style="left: 20%; width: 18px; height: 14px;"></div>
+        <div class="drip" style="left: 70%; width: 16px; height: 12px;"></div>
+      </div>
+      <div class="layer layer-2">
+        <div class="drip"></div><div class="drip"></div>
+      </div>
+      <div class="layer layer-1">
+        <div class="drip"></div><div class="drip"></div><div class="drip"></div>
+      </div>
+
+      <!-- sprinkles -->
+      <div id="sprinkles" aria-hidden="true"></div>
+
+      <!-- plate -->
+      <div class="plate"></div>
+    </div>
+
+    <div class="mt-10 text-sm text-ink/40" id="candleHint">
+      <span class="opacity-60">↑ Chạm vào từng ngọn nến để thổi</span>
+    </div>
+
+    <div class="mt-6 hidden" id="afterBlow">
+      <p class="font-script text-3xl md:text-4xl text-hot">Thẻ may mắn thì giữ bí mật nhé. Mong nó sẽ thành sự thật 🤫</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — BIRTHDAY LETTER (TYPEWRITER)
+     ============================================================ -->
+<section id="letter" class="relative px-6 py-24 z-10">
+  <div class="max-w-3xl mx-auto">
+    <header class="text-center mb-12">
+      <div class="text-xs uppercase tracking-[.4em] text-sky1 mb-3" data-reveal>Một lá thư</div>
+      <h2 class="font-display text-5xl md:text-6xl font-bold text-ink" data-reveal>
+        Gửi <em class="text-hot">em</em>
+      </h2>
+    </header>
+
+    <div class="letter" data-reveal>
+      <div id="letterText"></div>
+      <div class="mt-8 text-right">
+        <div class="font-script text-3xl text-hot" id="signature">— Anh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — PROMISES
+     ============================================================ -->
+<section id="promises" class="relative px-6 py-24 z-10">
+  <div class="max-w-6xl mx-auto">
+    <header class="text-center mb-16">
+      <div class="text-xs uppercase tracking-[.4em] text-pink1 mb-3" data-reveal>Điều anh mong</div>
+      <h2 class="font-display text-5xl md:text-6xl font-bold text-ink" data-reveal>
+        Tuổi mới, anh mong em
+      </h2>
+    </header>
+
+    <div id="promiseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- promise cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — LUCKY CARD MINI GAME
+     ============================================================ -->
+<section id="wish" class="relative px-6 py-32 z-10">
+  <div class="max-w-2xl mx-auto text-center">
+    <div class="divider-ornament max-w-md mx-auto mb-10" data-reveal>
+      <span class="line"></span>✦<span class="line"></span>
+    </div>
+    <h2 class="font-display text-4xl md:text-5xl font-bold text-ink mb-6" data-reveal>
+      Rút một thẻ sinh nhật
+    </h2>
+    <p class="text-ink/60 mb-12 italic font-display" data-reveal>
+      Anh giấu vài thẻ may mắn nhỏ ở đây. Em thử rút một thẻ xem hôm nay nhận được gì nhé.
+    </p>
+
+    <button id="wishBtn" class="wish-btn" data-reveal>
+      Rút một thẻ may mắn ✨
+    </button>
+
+    <p class="mt-6 text-xs text-ink/40" data-reveal>
+      (Có thể rút lại nếu thẻ đầu chưa đủ vui)
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 — FOOTER
+     ============================================================ -->
+<footer class="relative px-6 py-20 z-10 text-center">
+  <div class="divider-ornament max-w-md mx-auto mb-10">
+    <span class="line"></span>♡<span class="line"></span>
+  </div>
+  <p class="font-script text-4xl text-hot mb-3" id="footerName"></p>
+  <p class="text-ink/50 text-sm">
+    Made with <span class="text-hot">♥</span> · <span id="madeBy"></span> · <span id="todayDate"></span>
+  </p>
+  <p class="mt-3 text-ink/30 text-xs italic">
+    Mong hôm nay của em có thật nhiều niềm vui.
+  </p>
+</footer>
+
+<!-- ============================================================
+     LUCKY CARD MODAL
+     ============================================================ -->
+<div id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+  <div class="envelope">
+    <div class="env-card">
+      <span class="env-seal" aria-hidden="true">♥</span>
+      <button class="env-close" id="closeWish" aria-label="Đóng">×</button>
+
+      <div class="text-center">
+        <div class="text-xs uppercase tracking-[.4em] text-pink1 mb-3">Thẻ sinh nhật của em</div>
+        <h3 id="wishTitle" class="font-display text-3xl md:text-4xl font-bold text-ink mb-6">
+          Em vừa rút được
+        </h3>
+        <div id="wishText">
+          <!-- lucky card injected -->
+        </div>
+        <button id="redrawWish" class="lucky-redraw" type="button">Rút thêm một thẻ ✨</button>
+        <div class="mt-8 text-ink/50 text-sm italic">
+          — Chỉ là mini game nhỏ thôi, nhưng mong em vui. —
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+/* ============================================================
+   CONFIG — THAY ĐỔI Ở ĐÂY
+   ============================================================ */
+const CONFIG = {
+  /* TÊN cô ấy */
+  name: "Em",                       // VD: "Linh", "Ngọc Anh"…
+  /* TÊN bạn (sẽ hiển thị ở footer) */
+  yourName: "Anh",
+  /* Ngày sinh */
+  birthDate: "2006-06-23",
+  /* URL nhạc nền .mp3 — để trống cũng được, sẽ ẩn nút nếu trống */
+  music: "assets/noi-nay-co-anh.mp3",        // Đặt file nhạc tại assets/music.mp3, hoặc đổi thành link .mp3
+  /* Tên bài hát hiển thị (optional) */
+  musicTitle: "",
+
+  /* ẢNH polaroid — nên 6 tấm, kích thước dọc 3:4 đẹp nhất.
+     Có thể dùng URL bên ngoài hoặc tên file cùng thư mục: "photos/1.jpg" */
+  photos: [
+    { src: "photos/image-1.png", caption: "Gái xinh nhưng không cho ảnh" },
+    { src: "photos/image-2.png", caption: "Xinh gái chụp ảnh" },
+    { src: "photos/image-3.png", caption: "Khoảnh khắc dễ thương lấy trên reel :))" },
+    { src: "photos/image-4.png", caption: "Buổi tất niên bất ổn nhưng vui" },
+    { src: "photos/image-5.png", caption: "Trời nắng đòi về, còn hù mình nữa" },
+    { src: "photos/image-6.png", caption: "Gái xinh đang hát rất nhiệt" }
+  ],
+
+  /* Timeline kỷ niệm — bao nhiêu mục cũng được */
+  timeline: [
+    { date: "23 · 06 · 2006", title: "Em đến với thế giới này", text: "Một cô gái sinh vào mùa hè. Mong ngày hôm ấy cũng dịu dàng như cách em xuất hiện." },
+    { date: "Một ngày gần đây", title: "Cảm ơn vì đã gặp nhau cho anh những điều thú vị", text: "Chưa cần gọi là điều gì quá lớn, nhưng đó là một khởi đầu rất dễ thương." },
+    { date: "Một khoảnh khắc nhỏ", title: "Khi em cười 😹", text: "Có những điều rất nhẹ thôi, nhưng lại làm người ta nhớ lâu, một cô gái hài hước làm anh buồn cười." },
+    { date: "Những ngày đang tìm hiểu", title: "Từng chút một", text: "Mong hiểu nhau hơn — chậm thôi, tự nhiên thôi, nhưng thật vui." },
+    { date: "Hôm nay", title: "Sinh nhật của em", text: "Chúc em có một ngày thật đẹp, được quan tâm, được mỉm cười và được là chính mình." }
+  ],
+
+  /* Lời thư — sẽ được type ra từng chữ */
+  letter:
+    `Phạm Phương Thanh,
+
+Chúc em tuổi mới luôn mạnh khỏe, mau ăn chóng lớn, nhanh chóng đánh bay mọi bệnh tật trong người, ngủ ngon và không còn thức khuya muộn.
+
+Chỉ là hôm nay là sinh nhật em, anh muốn làm một điều nhỏ để ngày này của em có thêm chút đặc biệt.
+
+Chúc công việc học tập, công việc luôn thuận lợi, gặp nhiều may mắn và gặt hái được nhiều thành công.
+
+Mong em luôn vui vẻ, ít suy nghĩ nhiều lại, yêu thương bản thân nhiều hơn. Nếu không yêu thương được, thì để anh yêu thương hộ cho — tôi xót quá đấy.
+
+Cảm ơn em vì những cuộc trò chuyện gần đây, vì những lần em cười, và vì cách em làm mọi thứ trở nên nhẹ nhàng hơn.
+
+Chúc em tuổi mới thật rực rỡ — đủ vui để cười nhiều hơn, đủ bình yên để thấy lòng nhẹ hơn, và đủ may mắn để gặp những điều tử tế.
+
+Nếu có thể, anh mong tụi mình sẽ có thêm nhiều dịp để hiểu nhau hơn — chậm thôi, tự nhiên thôi, nhưng thật vui.
+
+Sinh nhật vui vẻ nhé.`,
+
+  /* Tên ký dưới thư */
+  signature: "— Việt Hoàng, ngày 23 · 06 · 2026",
+
+  /* Điều anh mong */
+  promises: [
+    { num: "01", title: "Mong em luôn vui", text: "Không phải lúc nào cũng phải rực rỡ, chỉ cần mỗi ngày có một điều nhỏ làm em mỉm cười." },
+    { num: "02", title: "Mong em luôn bình yên", text: "Giữa những ngày bận rộn, mong em vẫn có khoảng riêng để nghỉ ngơi và thương mình." },
+    { num: "03", title: "Mong em được lắng nghe", text: "Những điều em thích, những chuyện em kể, những cảm xúc rất nhỏ của em đều đáng được trân trọng." },
+    { num: "04", title: "Mong em gặp điều tử tế", text: "Từ công việc, bạn bè, gia đình, cho đến những người đi ngang qua cuộc sống của em." },
+    { num: "05", title: "Mong em luôn tự tin", text: "Vì em có nét đáng yêu rất riêng, không cần phải giống bất kỳ ai khác." },
+    { num: "06", title: "Mong mình luôn lắng nghe", text: "Không vội vàng, chỉ là thêm vài cuộc trò chuyện vui và vài kỷ niệm đẹp." }
+  ],
+
+
+  /* Thẻ may mắn — mini game ở cuối trang */
+  luckyCards: [
+    {
+      icon: "🌙",
+      title: "Thẻ ngủ ngon",
+      text: "Hôm nay em được quyền ngủ thật ngon, bớt nghĩ nhiều một chút, còn deadline thì để mai tính."
+    },
+    {
+      icon: "🍰",
+      title: "Thẻ ăn ngon",
+      text: "Tuổi mới nhất định phải được ăn món mình thích. Nếu chưa biết ăn gì thì cứ chọn món khiến em vui trước đã."
+    },
+    {
+      icon: "✨",
+      title: "Thẻ may mắn",
+      text: "Một điều dễ thương đang trên đường tới. Có thể là tin vui, một món ngon, hoặc một người làm em bật cười."
+    },
+    {
+      icon: "🌸",
+      title: "Thẻ xinh gái",
+      text: "Hôm nay hệ thống xác nhận: em xinh. Không cần phản biện, không nhận khiếu nại."
+    },
+    {
+      icon: "🐾",
+      title: "Thẻ được cưng",
+      text: "Tuổi mới cho phép em được cưng chiều bản thân nhiều hơn một chút. Không phải lúc nào cũng cần mạnh mẽ đâu."
+    },
+    {
+      icon: "💌",
+      title: "Thẻ gặp điều tử tế",
+      text: "Mong hôm nay và những ngày sau, em gặp nhiều người tử tế, nhiều chuyện nhẹ lòng, và nhiều lý do để mỉm cười."
+    }
+  ],
+
+  /* Fallback nếu muốn dùng lại lời chúc cũ */
+  wish:
+    "Anh mong tuổi mới của em sẽ thật đẹp — nhiều niềm vui, nhiều bình yên, " +
+    "nhiều điều tử tế và nhiều lý do để mỉm cười. " +
+    "Và nếu em cũng thấy vui khi có anh xuất hiện đâu đó trong những ngày tới, " +
+    "anh hy vọng tụi mình sẽ có thêm cơ hội để hiểu nhau hơn — nhẹ nhàng, tự nhiên, không vội."
+};
+
+/* ============================================================
+   INJECT TÊN
+   ============================================================ */
+document.getElementById("heroName").textContent = CONFIG.name;
+document.getElementById("footerName").textContent = "Chúc mừng sinh nhật — " + CONFIG.name;
+document.getElementById("madeBy").textContent = "by " + CONFIG.yourName;
+document.getElementById("signature").textContent = CONFIG.signature;
+document.title = "Happy Birthday " + CONFIG.name + " 🎂";
+
+/* Stat: ngày trên đời */
+(function () {
+  const birth = new Date(CONFIG.birthDate);
+  const today = new Date("2026-06-23"); // ngày sinh nhật năm nay; có thể đổi thành new Date()
+  const days = Math.floor((today - birth) / 86400000);
+  document.getElementById("statDays").textContent = days.toLocaleString("vi-VN");
+  const age = today.getFullYear() - birth.getFullYear();
+  document.getElementById("ageNumber").textContent = age;
+  document.getElementById("todayDate").textContent =
+    today.toLocaleDateString("vi-VN", { day: "2-digit", month: "long", year: "numeric" });
+})();
+
+/* ============================================================
+   POLAROIDS
+   ============================================================ */
+(function () {
+  const grid = document.getElementById("polaroidGrid");
+  const rotations = [-3, 2, -1, 3, -2, 1, -3, 2];
+  CONFIG.photos.forEach((p, i) => {
+    const el = document.createElement("div");
+    el.className = "polaroid";
+    el.dataset.rot = rotations[i % rotations.length];
+    el.setAttribute("data-reveal", "");
+    el.innerHTML = `
+      <div class="tape"></div>
+      <img src="${p.src}" alt="${p.caption}" loading="lazy" />
+      <div class="cap">${p.caption}</div>
+    `;
+    grid.appendChild(el);
+  });
+})();
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+(function () {
+  const list = document.getElementById("timelineList");
+  CONFIG.timeline.forEach((t, i) => {
+    const left = i % 2 === 0;
+    const item = document.createElement("div");
+    item.className = "relative md:grid md:grid-cols-2 md:gap-12 items-center";
+    item.setAttribute("data-reveal", "");
+    item.innerHTML = `
+      <!-- node -->
+      <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 z-10">
+        <span class="tl-node"></span>
+      </div>
+      <!-- mobile node -->
+      <div class="md:hidden absolute left-[24px] -translate-x-1/2 top-6 z-10">
+        <span class="tl-node"></span>
+      </div>
+
+      <div class="${left ? '' : 'md:col-start-2'}">
+        <div class="tl-card ml-12 md:ml-0">
+          <div class="text-xs uppercase tracking-[.3em] text-hot mb-2">${t.date}</div>
+          <h3 class="font-display text-2xl md:text-3xl font-bold text-ink mb-2">${t.title}</h3>
+          <p class="text-ink/65 leading-relaxed">${t.text}</p>
+        </div>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+})();
+
+/* ============================================================
+   PROMISES
+   ============================================================ */
+(function () {
+  const grid = document.getElementById("promiseGrid");
+  CONFIG.promises.forEach((p) => {
+    const el = document.createElement("div");
+    el.className = "promise-card";
+    el.setAttribute("data-reveal", "");
+    el.innerHTML = `
+      <div class="promise-num">${p.num}</div>
+      <h3 class="font-display text-xl font-bold text-ink mt-2 mb-2">${p.title}</h3>
+      <p class="text-ink/65 text-sm leading-relaxed">${p.text}</p>
+    `;
+    grid.appendChild(el);
+  });
+})();
+
+/* ============================================================
+   SPRINKLES TRÊN BÁNH
+   ============================================================ */
+(function () {
+  const sp = document.getElementById("sprinkles");
+  const colors = ["#FF8FB6", "#87CEEB", "#FFD96B", "#B07FB8", "#FFB6C1"];
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement("div");
+    d.className = "sprinkle";
+    d.style.background = colors[i % colors.length];
+    d.style.left = (15 + Math.random() * 70) + "%";
+    d.style.bottom = (120 + Math.random() * 130) + "px";
+    d.style.transform = `rotate(${Math.random() * 360}deg)`;
+    sp.appendChild(d);
+  }
+})();
+
+/* ============================================================
+   LOADER · DELAY ENTRY
+   ============================================================ */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hide");
+    setTimeout(startIntroAnim, 200);
+  }, 1600);
+});
+
+/* ============================================================
+   HERO ENTRANCE ANIMATION
+   ============================================================ */
+function splitChars(el) {
+  const text = el.textContent;
+  el.textContent = "";
+  return [...text].map((c) => {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.textContent = c === " " ? "\u00A0" : c;
+    el.appendChild(s);
+    return s;
+  });
+}
+
+function startIntroAnim() {
+  const l1 = splitChars(document.getElementById("line1"));
+  const l2 = splitChars(document.getElementById("line2"));
+
+  const tl = gsap.timeline();
+  tl.from(l1, { y: 80, opacity: 0, rotate: 6, duration: .9, stagger: .05, ease: "back.out(1.5)" })
+    .from(l2, { y: 80, opacity: 0, rotate: -6, duration: .9, stagger: .05, ease: "back.out(1.5)" }, "-=.5")
+    .to('[data-anim="eyebrow"]', { opacity: 1, y: 0, duration: .6 }, "-=.4")
+    .to('[data-anim="name"]',    { opacity: 1, y: 0, duration: .8, ease: "power2.out" }, "-=.4")
+    .to('[data-anim="rule"]',    { width: 160, duration: .8 }, "-=.4")
+    .to('[data-anim="sub"]',     { opacity: 1, y: 0, duration: .8 }, "-=.4")
+    .to('[data-anim="scroll"]',  { opacity: 1, duration: .6 }, "-=.3")
+    .add(() => {
+      // gentle entrance confetti
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        startVelocity: 30,
+        origin: { y: .25 },
+        colors: ["#FFB6C1", "#87CEEB", "#FF8FB6", "#FFD6E8"]
+      });
+    });
+
+  // Reveal observer for everything with data-reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        const rot = e.target.dataset.rot ? parseFloat(e.target.dataset.rot) : 0;
+        gsap.fromTo(e.target,
+          { opacity: 0, y: 40, rotation: rot },
+          { opacity: 1, y: 0, rotation: rot, duration: .9, ease: "power2.out" }
+        );
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll("[data-reveal]").forEach((el) => {
+    const rot = el.dataset.rot ? parseFloat(el.dataset.rot) : 0;
+    gsap.set(el, { opacity: 0, y: 40, rotation: rot });
+    io.observe(el);
+  });
+
+  // typewriter letter
+  setupLetterTypewriter();
+
+  // floating hearts loop
+  startHearts();
+}
+
+/* ============================================================
+   STAR / PARTICLE BACKGROUND
+   ============================================================ */
+(function starfield() {
+  const c = document.getElementById("starfield");
+  const ctx = c.getContext("2d");
+  let w, h, stars;
+  function resize() {
+    w = c.width = innerWidth;
+    h = c.height = innerHeight;
+    const count = Math.floor((w * h) / 14000);
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.4 + .3,
+      a: Math.random() * Math.PI * 2,
+      s: Math.random() * .02 + .005,
+      hue: Math.random() < .5 ? "rgba(255, 182, 193," : "rgba(135, 206, 235,"
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    stars.forEach((p) => {
+      p.a += p.s;
+      const o = (Math.sin(p.a) + 1) / 2 * .9 + .1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.hue + o + ")";
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  addEventListener("resize", resize);
+  resize();
+  tick();
+})();
+
+/* ============================================================
+   FLOATING HEARTS
+   ============================================================ */
+function startHearts() {
+  const emojis = ["💗", "💖", "🤍", "💞", "🌸", "✨"];
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "heart-float";
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = (Math.random() * 100) + "vw";
+    el.style.fontSize = (16 + Math.random() * 18) + "px";
+    el.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+    el.style.animationDuration = (10 + Math.random() * 8) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 20000);
+  }, 900);
+}
+
+/* ============================================================
+   MAGIC CURSOR — GLOW RING, STAR COMET TRAIL, CLICK BURST, MAGNETIC HOVER
+   ============================================================ */
+(function initMagicCursor() {
+  const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!finePointer || reducedMotion) return;
+
+  document.body.classList.add("cursor-magic-ready");
+
+  const cursor = document.createElement("div");
+  cursor.id = "magicCursor";
+  cursor.setAttribute("aria-hidden", "true");
+  cursor.innerHTML = `
+    <div class="cursor-halo"></div>
+    <div class="cursor-ring"></div>
+    <div class="cursor-core"></div>
+  `;
+  document.body.appendChild(cursor);
+
+  const core = cursor.querySelector(".cursor-core");
+  const ring = cursor.querySelector(".cursor-ring");
+  const halo = cursor.querySelector(".cursor-halo");
+
+  const interactiveSelector = [
+    "a",
+    "button",
+    ".polaroid",
+    ".promise-card",
+    ".tl-card",
+    ".candle",
+    ".wish-btn",
+    ".music-btn",
+    ".env-close",
+    "[role='button']"
+  ].join(",");
+
+  const magneticSelector = [
+    "button",
+    ".wish-btn",
+    ".music-btn",
+    ".promise-card",
+    ".polaroid",
+    ".tl-card"
+  ].join(",");
+
+  let mouseX = innerWidth / 2;
+  let mouseY = innerHeight / 2;
+  let ringX = mouseX;
+  let ringY = mouseY;
+  let haloX = mouseX;
+  let haloY = mouseY;
+  let lastTrail = 0;
+  let activeMagnet = null;
+
+  const colors = ["#FF69B4", "#FFB6C1", "#87CEEB", "#A8DEFF", "#FFD6E8", "#FFFFFF"];
+  const burstChars = ["♡", "♥", "✦", "✧", "💗", "✨"];
+
+  function setPos(el, x, y) {
+    el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+  }
+
+  function spawnTrail(x, y) {
+    const now = performance.now();
+    if (now - lastTrail < 18) return;
+    lastTrail = now;
+
+    const particle = document.createElement("span");
+    particle.className = "magic-trail";
+
+    const size = 7 + Math.random() * 12;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+    particle.style.setProperty("--size", size + "px");
+    particle.style.setProperty("--trail-color", color);
+    particle.style.setProperty("--tx", (Math.random() * 44 - 22) + "px");
+    particle.style.setProperty("--ty", (-26 - Math.random() * 58) + "px");
+    particle.style.setProperty("--rot", (Math.random() * 180) + "deg");
+    particle.style.setProperty("--end-rot", (120 + Math.random() * 280) + "deg");
+    particle.style.setProperty("--life", (620 + Math.random() * 520) + "ms");
+
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 1300);
+  }
+
+  function burst(x, y, count = 10) {
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "cursor-burst";
+      p.textContent = burstChars[Math.floor(Math.random() * burstChars.length)];
+
+      const angle = (Math.PI * 2 * i) / count + Math.random() * .35;
+      const distance = 38 + Math.random() * 68;
+
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.setProperty("--bx", Math.cos(angle) * distance + "px");
+      p.style.setProperty("--by", Math.sin(angle) * distance - 34 + "px");
+      p.style.setProperty("--br", (Math.random() * 360 - 180) + "deg");
+      p.style.setProperty("--burst-size", (14 + Math.random() * 14) + "px");
+      p.style.setProperty("--burst-color", colors[Math.floor(Math.random() * colors.length)]);
+
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1050);
+    }
+  }
+
+  function handleMagnet(target, x, y) {
+    const magnetic = target.closest(magneticSelector);
+    if (!magnetic) {
+      if (activeMagnet) {
+        activeMagnet.style.transform = activeMagnet.dataset.magicTransform || "";
+        activeMagnet.style.transition = "transform .28s cubic-bezier(.2,.7,.2,1)";
+        activeMagnet = null;
+      }
+      return;
+    }
+
+    if (activeMagnet !== magnetic) {
+      if (activeMagnet) activeMagnet.style.transform = activeMagnet.dataset.magicTransform || "";
+      activeMagnet = magnetic;
+      activeMagnet.dataset.magicTransform = activeMagnet.style.transform || "";
+    }
+
+    const rect = magnetic.getBoundingClientRect();
+    const dx = x - (rect.left + rect.width / 2);
+    const dy = y - (rect.top + rect.height / 2);
+    const strength = magnetic.classList.contains("polaroid") ? 0.08 : 0.12;
+
+    magnetic.style.transition = "transform .08s linear";
+    magnetic.style.transform = `translate3d(${dx * strength}px, ${dy * strength}px, 0)`;
+  }
+
+  document.addEventListener("pointermove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    setPos(core, mouseX, mouseY);
+    spawnTrail(mouseX, mouseY);
+    handleMagnet(e.target, mouseX, mouseY);
+
+    if (e.target.closest(interactiveSelector)) cursor.classList.add("is-hover");
+    else cursor.classList.remove("is-hover");
+  }, { passive: true });
+
+  document.addEventListener("pointerdown", (e) => {
+    cursor.classList.add("is-down");
+    burst(e.clientX, e.clientY, 12);
+  }, { passive: true });
+
+  document.addEventListener("pointerup", () => {
+    cursor.classList.remove("is-down");
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    cursor.style.opacity = "0";
+  });
+
+  document.addEventListener("pointerenter", () => {
+    cursor.style.opacity = "1";
+  });
+
+  function loop() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    haloX += (mouseX - haloX) * 0.07;
+    haloY += (mouseY - haloY) * 0.07;
+
+    setPos(ring, ringX, ringY);
+    setPos(halo, haloX, haloY);
+
+    requestAnimationFrame(loop);
+  }
+
+  loop();
+})();
+
+/* ============================================================
+   TYPEWRITER LETTER
+   ============================================================ */
+function setupLetterTypewriter() {
+  const target = document.getElementById("letterText");
+  const text = CONFIG.letter;
+  let typed = false;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting && !typed) {
+        typed = true;
+        type(text, target);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .3 });
+  io.observe(document.getElementById("letter"));
+
+  function type(str, el) {
+    let i = 0;
+    const cursor = document.createElement("span");
+    cursor.className = "letter-cursor";
+    el.appendChild(cursor);
+    const speed = 28;
+    const tick = () => {
+      if (i >= str.length) return;
+      const ch = str[i++];
+      if (ch === "\n") {
+        const br = document.createElement("br");
+        el.insertBefore(br, cursor);
+      } else {
+        const node = document.createTextNode(ch);
+        el.insertBefore(node, cursor);
+      }
+      setTimeout(tick, ch === "\n" ? 250 : speed + Math.random() * 40);
+    };
+    tick();
+  }
+}
+
+/* ============================================================
+   CAKE — BLOW CANDLES
+   ============================================================ */
+(function () {
+  const candles = document.querySelectorAll(".candle");
+  let outCount = 0;
+  candles.forEach((c) => {
+    c.style.cursor = "pointer";
+    c.addEventListener("click", () => {
+      if (c.classList.contains("out")) return;
+      c.classList.add("out");
+      outCount++;
+      // tiny puff
+      confetti({
+        particleCount: 12,
+        spread: 50,
+        startVelocity: 12,
+        origin: getOriginFromEl(c),
+        colors: ["#FFE066", "#FFB14A", "#fff"]
+      });
+      if (outCount === candles.length) {
+        document.getElementById("candleHint").style.display = "none";
+        document.getElementById("afterBlow").classList.remove("hidden");
+        bigCelebration();
+      }
+    });
+  });
+
+  // Hỗ trợ thiết bị không có chuột — "thổi" bằng micro nếu cho phép
+  setupBlowDetection(candles);
+})();
+
+function getOriginFromEl(el) {
+  const r = el.getBoundingClientRect();
+  return {
+    x: (r.left + r.width / 2) / innerWidth,
+    y: (r.top + r.height / 2) / innerHeight
+  };
+}
+
+function setupBlowDetection(candles) {
+  // Optional: chỉ kích hoạt nếu user click "Thử thổi bằng micro" — để tránh permission popup ngay đầu
+  // Để đơn giản, skip auto. Click candle là chính.
+}
+
+/* ============================================================
+   BIG CELEBRATION
+   ============================================================ */
+function bigCelebration() {
+  const dur = 3000;
+  const end = Date.now() + dur;
+  (function frame() {
+    confetti({ particleCount: 4, angle: 60,  spread: 70, origin: { x: 0 },
+      colors: ["#FFB6C1", "#87CEEB", "#FF8FB6"] });
+    confetti({ particleCount: 4, angle: 120, spread: 70, origin: { x: 1 },
+      colors: ["#FFD6E8", "#A8DEFF", "#FF69B4"] });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  })();
+  fireworksBurst(8);
+}
+
+/* ============================================================
+   FIREWORKS CANVAS
+   ============================================================ */
+const fw = (function () {
+  const c = document.getElementById("fireworks");
+  const ctx = c.getContext("2d");
+  let w, h, particles = [];
+  function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
+  addEventListener("resize", resize); resize();
+
+  function spawn(x, y, hue) {
+    for (let i = 0; i < 60; i++) {
+      const angle = (Math.PI * 2 * i) / 60 + Math.random() * .2;
+      const speed = 2 + Math.random() * 3.5;
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        hue: hue + Math.random() * 30 - 15
+      });
+    }
+  }
+
+  function tick() {
+    ctx.fillStyle = "rgba(0,0,0,0)";
+    ctx.clearRect(0, 0, w, h);
+    particles = particles.filter((p) => p.life > 0);
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += .04;
+      p.vx *= .99;
+      p.vy *= .99;
+      p.life -= .012;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue}, 80%, 65%, ${p.life})`;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = `hsla(${p.hue}, 80%, 65%, ${p.life})`;
+      ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  return {
+    burst(n = 5) {
+      const hues = [330, 200, 280, 340, 210];
+      let i = 0;
+      const id = setInterval(() => {
+        spawn(
+          w * (.15 + Math.random() * .7),
+          h * (.2 + Math.random() * .3),
+          hues[i % hues.length]
+        );
+        i++;
+        if (i >= n) clearInterval(id);
+      }, 280);
+    }
+  };
+})();
+function fireworksBurst(n) { fw.burst(n); }
+
+/* ============================================================
+   LUCKY CARD MINI GAME
+   ============================================================ */
+const wishBtn = document.getElementById("wishBtn");
+const wishModal = document.getElementById("wishModal");
+const closeWish = document.getElementById("closeWish");
+const redrawWish = document.getElementById("redrawWish");
+let lastLuckyCardIndex = -1;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[ch]));
+}
+
+function renderLuckyCard() {
+  const cards = CONFIG.luckyCards && CONFIG.luckyCards.length
+    ? CONFIG.luckyCards
+    : [{ icon: "✨", title: "Thẻ may mắn", text: CONFIG.wish || "Chúc em sinh nhật vui vẻ nhé." }];
+
+  let index = Math.floor(Math.random() * cards.length);
+  if (cards.length > 1 && index === lastLuckyCardIndex) {
+    index = (index + 1) % cards.length;
+  }
+  lastLuckyCardIndex = index;
+
+  const card = cards[index];
+  const target = document.getElementById("wishText");
+  target.innerHTML = `
+    <div class="lucky-card-face">
+      <div class="lucky-card-inner">
+        <div class="lucky-icon">${escapeHTML(card.icon || "✨")}</div>
+        <div class="lucky-label">Lucky card ${String(index + 1).padStart(2, "0")}</div>
+        <div class="lucky-title">${escapeHTML(card.title || "Thẻ may mắn")}</div>
+        <div class="lucky-text">${escapeHTML(card.text || "")}</div>
+      </div>
+    </div>
+  `;
+
+  if (window.gsap) {
+    gsap.fromTo(target.querySelector(".lucky-card-face"),
+      { y: 18, rotate: -2, scale: .96, opacity: 0 },
+      { y: 0, rotate: 0, scale: 1, opacity: 1, duration: .55, ease: "back.out(1.6)" }
+    );
+  }
+}
+
+wishBtn.addEventListener("click", () => {
+  renderLuckyCard();
+  wishModal.classList.add("open");
+  document.body.classList.add("no-scroll");
+  fireworksBurst(4);
+  confetti({
+    particleCount: 140,
+    spread: 90,
+    origin: { y: .42 },
+    colors: ["#FFB6C1", "#87CEEB", "#FF69B4", "#FFD6E8", "#A8DEFF", "#fff"]
+  });
+});
+
+if (redrawWish) {
+  redrawWish.addEventListener("click", (e) => {
+    e.stopPropagation();
+    renderLuckyCard();
+    confetti({
+      particleCount: 70,
+      spread: 65,
+      origin: { y: .48 },
+      colors: ["#FFB6C1", "#87CEEB", "#FF69B4", "#FFD6E8", "#A8DEFF", "#fff"]
+    });
+  });
+}
+
+function closeModal() {
+  wishModal.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+}
+closeWish.addEventListener("click", closeModal);
+wishModal.addEventListener("click", (e) => { if (e.target === wishModal) closeModal(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+/* ============================================================
+   MUSIC — AUTO AFTER FIRST INTERACTION
+   Lưu ý: browser chặn autoplay trước khi user chạm/click.
+   File sẽ tự phát ngay sau tương tác đầu tiên nếu assets/music.mp3 tồn tại.
+   ============================================================ */
+(function () {
+  const audio = document.getElementById("bgm");
+  const btn = document.getElementById("musicBtn");
+  const ring = btn.querySelector(".ring");
+  const primer = document.getElementById("soundPrimer");
+
+  if (!CONFIG.music) {
+    btn.style.display = "none";
+    if (primer) primer.style.display = "none";
+    return;
+  }
+
+  audio.src = CONFIG.music;
+  audio.volume = .55;
+
+  let playing = false;
+  let failed = false;
+
+  function setPlayingState(value) {
+    playing = value;
+    btn.classList.toggle("playing", value);
+    ring.hidden = !value;
+    if (primer) primer.classList.toggle("show", !value && !failed);
+  }
+
+  async function playMusic() {
+    try {
+      await audio.play();
+      failed = false;
+      setPlayingState(true);
+    } catch (err) {
+      failed = true;
+      setPlayingState(false);
+      if (primer) {
+        primer.textContent = "🎵 Đặt file để bật nhạc";
+        primer.classList.add("show");
+      }
+      console.warn("Không thể phát nhạc. Kiểm tra CONFIG.music hoặc file assets/music.mp3:", err);
+    }
+  }
+
+  btn.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    if (!playing) await playMusic();
+    else {
+      audio.pause();
+      setPlayingState(false);
+    }
+  });
+
+  if (primer) {
+    primer.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await playMusic();
+    });
+  }
+
+  // Tự bật ngay sau tương tác đầu tiên: click, touch hoặc gõ phím.
+  function firstInteraction() {
+    playMusic();
+    document.removeEventListener("pointerdown", firstInteraction);
+    document.removeEventListener("keydown", firstInteraction);
+  }
+
+  document.addEventListener("pointerdown", firstInteraction, { once: true });
+  document.addEventListener("keydown", firstInteraction, { once: true });
+
+  // Hiển thị gợi ý nhỏ sau khi loader biến mất.
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      if (!playing && primer && !failed) primer.classList.add("show");
+    }, 2100);
+  });
+})();
+
+/* ============================================================
+   SCROLL PROGRESS (subtle)
+   ============================================================ */
+(function () {
+  const bar = document.createElement("div");
+  bar.style.cssText = `
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: linear-gradient(90deg, #87CEEB, #FF69B4);
+    z-index: 90; transition: width .15s ease-out;
+    box-shadow: 0 0 12px rgba(255,105,180,.5);
+  `;
+  document.body.appendChild(bar);
+  addEventListener("scroll", () => {
+    const max = document.body.scrollHeight - innerHeight;
+    bar.style.width = (scrollY / max * 100) + "%";
+  }, { passive: true });
+})();
+
+/* ============================================================
+   EASTER EGG — KONAMI / HEART RAIN ON KEY 'H'
+   ============================================================ */
+addEventListener("keydown", (e) => {
+  if (e.key.toLowerCase() === "h") {
+    confetti({
+      particleCount: 120,
+      spread: 100,
+      origin: { y: .2 },
+      shapes: ["circle"],
+      colors: ["#FF69B4", "#FFB6C1", "#87CEEB"]
+    });
+  }
+});
+
+</script>
+</body>
+</html>
